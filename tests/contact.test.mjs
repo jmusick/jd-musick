@@ -363,7 +363,7 @@ describe("email bounds", () => {
 describe("honeypot", () => {
 	test("a filled website field returns success and sends nothing", async () => {
 		const response = await post({ website: "https://spam.example" });
-		assert.equal(response.status, 200);
+		assert.equal(response.status, 201, "same status as a real send");
 		assertApiHeaders(response);
 		const body = await response.json();
 		assert.equal(typeof body.message, "string");

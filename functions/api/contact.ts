@@ -575,10 +575,11 @@ const handlePost = async (request: Request, env: Env, requestId: string): Promis
 	const fields = readFields(body.value);
 	if (!fields) return badRequest(400, "Malformed request.", "invalid_field_type");
 
-	// Make honeypot submissions look successful without sending anything.
+	// Make honeypot submissions look exactly like a real send (same status and
+	// body) without sending anything.
 	if (fields.website) {
-		log(requestId, { op: "request", outcome: "honeypot", status: 200 });
-		return json({ message: SUCCESS_MESSAGE });
+		log(requestId, { op: "request", outcome: "honeypot", status: 201 });
+		return json({ message: SUCCESS_MESSAGE }, 201);
 	}
 
 	const name = singleLine(fields.name);
