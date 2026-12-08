@@ -12,7 +12,7 @@ EMAIL_FROM_CONTACT=contact@example.com
 # The inbox that receives form messages.
 CONTACT_TO_EMAIL=you@example.com
 
-# Server-side secret for the Turnstile widget whose public key is provided at
-# build time through PUBLIC_TURNSTILE_SITE_KEY.
+# Server-side secret for the Turnstile widget whose public key is committed in
+# src/config/site.ts (PUBLIC_TURNSTILE_SITE_KEY can override it at build time).
 TURNSTILE_SECRET=
 TURNSTILE_HOSTNAMES=localhost,127.0.0.1

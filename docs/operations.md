@@ -21,7 +21,7 @@ Each request that reaches the handler writes at most one JSON line:
 | `outcome` | `sent`, `honeypot`, `bad_request`, `verification_failed`, `timeout`, `upstream_unavailable`, `config_error`, `delivery_rejected`, `internal_error` |
 | `status` | HTTP status returned to the visitor |
 | `upstream_status` | HTTP status from Siteverify or Email Sending, if one was received |
-| `code` | Fixed reason (for example `invalid_email`), a Turnstile error code, a numeric Cloudflare API error code, or a JavaScript error name. Anything that doesn't match `^[a-z0-9_.-]{1,40}$` is dropped |
+| `code` | Fixed reason (for example `invalid_email`), a Turnstile error code, a numeric Cloudflare API error code, or a JavaScript error name. Anything that doesn't match `^[a-z0-9_.-]{1,40}$` (case-insensitive) is dropped |
 
 Successful sends and honeypot hits use `console.log`, other 4xx events use
 `console.warn`, and 5xx events use `console.error`. 405 responses are not

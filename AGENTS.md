@@ -40,11 +40,15 @@ server-side route. Read `README.md` before changing visual styling or public cop
 - `src/layouts/Layout.astro` — shared page shell.
 - `src/config/site.ts` — single source of truth for site URL, name, tagline,
   and `SOCIALS` (streaming/social links). Entries with `href: null` are
-  auto-hidden by the header/footer/Music page — don't special-case missing
-  links elsewhere, just fill in the `href`.
+  auto-hidden everywhere `ACTIVE_SOCIALS` is listed (header, footer, Music,
+  About and Contact pages) — don't special-case missing links elsewhere, just
+  fill in the `href`.
 - `src/data/album.ts` — album/track data for `The Road Still Knows`. Track order,
-  durations, and release date here are the single source for the Music page;
-  don't hardcode track info in components.
+  durations, and release date here are the single source for the Home and
+  Music pages and the structured data; don't hardcode track info in components.
+- `src/lib/structured-data.ts` — the JSON-LD artist and album entities, with
+  stable `@id`s shared across pages.
+- `src/assets/` — images Astro processes at build time (the album cover).
 - `public/` — static assets served as-is: `universal.css`, `favicon.svg`,
   `robots.txt`, `og.png` (1200×630 default share image) and `_headers`
   (security headers).
