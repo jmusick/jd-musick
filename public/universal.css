@@ -310,7 +310,7 @@ img {
 	opacity: 1;
 }
 
-/* ── Social icon buttons (port of IconButton.jsx) ─ */
+/* ── Social icon buttons ─────────────────────── */
 
 .social-nav {
 	display: flex;
@@ -341,7 +341,7 @@ img {
 	border-color: var(--ember-light);
 }
 
-/* ── Buttons (port of Button.jsx) ────────────── */
+/* ── Buttons ─────────────────────────────────── */
 
 .btn {
 	font-family: var(--font-body);
@@ -366,11 +366,6 @@ img {
 .btn-lg {
 	padding: 17px 36px;
 	font-size: 16px;
-}
-
-.btn-sm {
-	padding: 9px 20px;
-	font-size: 13px;
 }
 
 .btn-primary {
@@ -413,7 +408,7 @@ img {
 	pointer-events: none;
 }
 
-/* ── Badge (port of Badge.jsx) ───────────────── */
+/* ── Badge ───────────────────────────────────── */
 
 .badge {
 	display: inline-flex;
@@ -433,16 +428,6 @@ img {
 	color: var(--void-2);
 	background: var(--ember);
 	border: none;
-}
-
-.badge-blue {
-	color: var(--ember);
-	border-color: var(--ember);
-}
-
-.badge-neutral {
-	color: var(--ink-2);
-	border-color: var(--ink-2);
 }
 
 /* ── Layout utilities ────────────────────────── */
@@ -598,7 +583,7 @@ img {
 	font-variant-numeric: tabular-nums;
 }
 
-/* ── Release card (port of Card.jsx) ─────────── */
+/* ── Release card ────────────────────────────── */
 
 .release {
 	display: grid;
