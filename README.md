@@ -85,7 +85,6 @@ Production configuration:
 | `wrangler.toml` `[vars]` | Plaintext | `EMAIL_FROM_CONTACT` |
 | `wrangler.toml` `[vars]` | Plaintext | `CONTACT_TO_EMAIL` |
 | `wrangler.toml` `[vars]` | Plaintext | `TURNSTILE_HOSTNAMES` |
-| `wrangler.toml` `[vars]` | Plaintext | `PUBLIC_TURNSTILE_SITE_KEY` |
 | Pages project secret | Encrypted | `CLOUDFLARE_API_TOKEN` |
 | Pages project secret | Encrypted | `TURNSTILE_SECRET` |
 
@@ -95,8 +94,9 @@ uses `StoneDragonMedia@gmail.com` as the destination through
 `CONTACT_TO_EMAIL`; `EMAIL_FROM_CONTACT` can override the sender at runtime.
 
 `src/config/site.ts` contains the public production Turnstile site key as a
-fallback. `PUBLIC_TURNSTILE_SITE_KEY` can override it at build time; the
-`wrangler.toml` runtime variable alone does not inject a value into Astro's build.
+fallback. `PUBLIC_TURNSTILE_SITE_KEY` can override it as a build-time
+variable; it is not a `wrangler.toml` runtime variable, because the Function
+never reads it.
 `astro dev` uses Cloudflare's test key and does not serve the Function.
 Store `TURNSTILE_SECRET` and `CLOUDFLARE_API_TOKEN` only as encrypted Pages
 secrets. Copy `.dev.vars.example` to `.dev.vars` for local Function testing;
