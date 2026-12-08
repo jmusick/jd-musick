@@ -56,7 +56,7 @@ const EMAIL_TIMEOUT_MS = 10_000;
 
 /** Sender must be on a connected and verified Email Sending domain. */
 const DEFAULT_FROM = "contact@jdmusick.band";
-/** Destination inbox — keep in step with CONTACT_EMAIL in src/config/site.ts. */
+/** Destination inbox when CONTACT_TO_EMAIL is unset; production sets it in wrangler.toml. */
 const DEFAULT_TO = "contact@jdmusick.band";
 const TURNSTILE_ACTION = "contact";
 const DEFAULT_TURNSTILE_HOSTNAMES = ["jdmusick.band"];

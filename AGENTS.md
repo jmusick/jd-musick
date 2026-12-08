@@ -118,8 +118,10 @@ lint command to the `web-app` job's `with:` block if the repo gains one.
   component-level hardcoding.
 - Social links with `href: null` are intentionally hidden. Do not invent public
   profiles or replace them with similarly named artists.
-- `astro.config.mjs` `site`, `src/config/site.ts` `SITE_URL`, and
-  `public/robots.txt`'s `Sitemap:` line must all point at `jdmusick.band`.
+- `astro.config.mjs` `site`, `src/config/site.ts` `SITE_URL`,
+  `public/robots.txt`'s `Sitemap:` line, and the domain defaults in
+  `functions/api/contact.ts` (`DEFAULT_FROM`, `DEFAULT_TURNSTILE_HOSTNAMES` and
+  the email body text) must all point at `jdmusick.band`.
 
 ## Security headers and share image
 

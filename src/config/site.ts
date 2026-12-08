@@ -7,8 +7,8 @@ export const SITE_VERSION: string = pkg.version;
 /**
  * Single source of truth for the public origin. If the domain ever changes,
  * update this together with `site` in astro.config.mjs, the `Sitemap:` line in
- * public/robots.txt, and the origin in functions/api/contact.ts. AGENTS.md
- * lists the places that must match.
+ * public/robots.txt, and the domain defaults in functions/api/contact.ts.
+ * AGENTS.md lists the places that must match.
  */
 export const SITE_URL = "https://jdmusick.band";
 export const SITE_NAME = "JD Musick";
@@ -62,5 +62,8 @@ export const ACTIVE_SOCIALS = SOCIALS.filter(
 	(s): s is SocialLink & { href: string } => s.href !== null,
 );
 
-/** Contact-form destination and fallback address when Turnstile is unavailable. */
+/**
+ * Public address shown when the contact form can't render. Form messages go to
+ * CONTACT_TO_EMAIL (wrangler.toml), not here.
+ */
 export const CONTACT_EMAIL = "contact@jdmusick.band";
